@@ -457,19 +457,25 @@ public class MainWindow : Adw.ApplicationWindow {
      * The filename includes start datetime and end time. It also includes end date if the date is different between
      * start and end.
      *
-     * examples of result:
+     * The format is based on ISO 8601 (YYYYMMDDThhmmss) with some notes:
      *
-     *  * "2018-11-10_23:42:36 to 2018-11-11_07:13:50.wav"
-     *  * "2018-11-10_23:42:36 to 23:49:52.wav"
+     *  * Not standards-compliant, but use "_" instead of "T" for readability
+     *  * Don't use ":" in the time format because it's not allowed to be in path names on Windows
+     *    * Users possibly transfer files onto Windows
+     *
+     * Examples of result:
+     *
+     *  * "20181110_234236 to 20181111_071350.wav"
+     *  * "20181110_234236 to 234952.wav"
      */
     private string build_filename_from_datetime (DateTime start, DateTime end, string suffix) {
-        string start_format = "%Y-%m-%d_%H:%M:%S";
-        string end_format = "%Y-%m-%d_%H:%M:%S";
+        string start_format = "%Y%m%d_%H%M%S";
+        string end_format = "%Y%m%d_%H%M%S";
 
         bool is_same_day = Util.DateTimeUtil.is_same_day (start, end);
         if (is_same_day) {
             // Avoid redundant date
-            end_format = "%H:%M:%S";
+            end_format = "%H%M%S";
         }
 
         string start_str = start.format (start_format);
