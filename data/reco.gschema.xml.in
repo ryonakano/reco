@@ -73,7 +73,7 @@
       <description>The saved width of the window last open</description>
     </key>
     <key name="window-height" type="i">
-      <default>680</default>
+      <default>840</default>
       <summary>Most recent window height</summary>
       <description>The saved height of the window last open</description>
     </key>
