@@ -36,19 +36,19 @@ public class View.WelcomeView : AbstractView {
             _("Both"),
         });
 
-        var source_row = new Adw.ComboRow () {
+        var source_comborow = new Adw.ComboRow () {
             title = _("Record From"),
             model = source_list,
         };
 
-        var mic_combobox_factory = new Gtk.SignalListItemFactory ();
-        mic_combobox_factory.bind.connect (mic_combobox_factory_bind);
-        mic_combobox_factory.setup.connect (mic_combobox_factory_setup);
+        var mic_comborow_factory = new Gtk.SignalListItemFactory ();
+        mic_comborow_factory.bind.connect (mic_comborow_factory_bind);
+        mic_comborow_factory.setup.connect (mic_comborow_factory_setup);
 
-        var mic_row = new Adw.ComboRow () {
+        var mic_comborow = new Adw.ComboRow () {
             title = _("Microphone"),
             model = device_manager.sources_list,
-            factory = mic_combobox_factory,
+            factory = mic_comborow_factory,
         };
 
         var mono_toggle = new Adw.Toggle () {
@@ -65,17 +65,17 @@ public class View.WelcomeView : AbstractView {
         chan_toggles.add (mono_toggle);
         chan_toggles.add (stereo_toggle);
 
-        var chan_row = new Adw.ActionRow () {
+        var chan_togglerow = new Adw.ActionRow () {
             title = _("Channels"),
         };
-        chan_row.add_suffix (chan_toggles);
+        chan_togglerow.add_suffix (chan_toggles);
 
         var source_group = new Adw.PreferencesGroup () {
             title = _("Source"),
         };
-        source_group.add (source_row);
-        source_group.add (mic_row);
-        source_group.add (chan_row);
+        source_group.add (source_comborow);
+        source_group.add (mic_comborow);
+        source_group.add (chan_togglerow);
 
         /*************************************************/
         /* Timer                                         */
@@ -107,7 +107,7 @@ public class View.WelcomeView : AbstractView {
             _("WAV"),
         });
 
-        var format_row = new Adw.ComboRow () {
+        var format_comborow = new Adw.ComboRow () {
             title = _("Format"),
             model = format_list,
         };
@@ -154,7 +154,7 @@ public class View.WelcomeView : AbstractView {
         var saving_group = new Adw.PreferencesGroup () {
             title = _("Saving"),
         };
-        saving_group.add (format_row);
+        saving_group.add (format_comborow);
         saving_group.add (metadata_switchrow);
         saving_group.add (autosave_expanderrow);
 
@@ -197,19 +197,20 @@ public class View.WelcomeView : AbstractView {
         Application.settings.bind ("length", length_spinrow, "value", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("add-metadata", metadata_switchrow, "active", SettingsBindFlags.DEFAULT);
 
+        // Make mic_comborow insensitive if selected source is system and sensitive otherwise
+        source_comborow.bind_property ("selected", mic_comborow, "sensitive",
+            BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE,
+            (binding, from_value, ref to_value) => {
+                var selected = (uint) from_value;
+                to_value.set_boolean (selected != Define.SourceID.SYSTEM);
+                return true;
+            }
+        );
+
 #if 0
         Application.settings.bind ("source", source_combobox, "active-id", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("format", format_combobox, "active-id", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("channel", channels_combobox, "active-id", SettingsBindFlags.DEFAULT);
-        // Make mic_combobox insensitive if selected source is "system" and sensitive otherwise
-        source_combobox.bind_property ("active-id", mic_combobox, "sensitive",
-            BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE,
-            (binding, from_value, ref to_value) => {
-                var active_id = (string) from_value;
-                to_value.set_boolean (active_id != "system");
-                return true;
-            }
-        );
         device_manager.bind_property ("default_source_pos", mic_combobox, "selected", BindingFlags.SYNC_CREATE);
         // TODO: Specify selected microphone not via DeviceManager which shouldn't know anything about UI
         mic_combobox.bind_property ("selected", device_manager, "selected_source_pos", BindingFlags.SYNC_CREATE);
@@ -312,7 +313,7 @@ public class View.WelcomeView : AbstractView {
      *
      * @see Gtk.SignalListItemFactory.bind
      */
-    private void mic_combobox_factory_setup (Object object) {
+    private void mic_comborow_factory_setup (Object object) {
         var item = object as Gtk.ListItem;
 
         var content = new Gtk.Label (null) {
@@ -330,7 +331,7 @@ public class View.WelcomeView : AbstractView {
      *
      * @see Gtk.SignalListItemFactory.bind
      */
-    private void mic_combobox_factory_bind (Object object) {
+    private void mic_comborow_factory_bind (Object object) {
         var item = object as Gtk.ListItem;
         var model = item.item as Gst.Device;
         var content = item.child as Gtk.Label;
