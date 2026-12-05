@@ -12,12 +12,13 @@ public class View.WelcomeView : AbstractView {
 
     private unowned Manager.DeviceManager device_manager;
 
-    private Ryokucha.DropDownText source_combobox;
-    private Gtk.DropDown mic_combobox;
-    private Gtk.SpinButton delay_spin;
     private Gtk.Switch autosave_switch;
     private Widget.FolderChooserButton destination_chooser_button;
+    private Adw.ExpanderRow autosave_expanderrow;
     private Gtk.Button record_button;
+
+    private Ryokucha.DropDownText source_combobox;
+    private Gtk.DropDown mic_combobox;
 
     public WelcomeView () {
     }
@@ -25,113 +26,107 @@ public class View.WelcomeView : AbstractView {
     construct {
         device_manager = Manager.DeviceManager.get_default ();
 
-        var source_header_label = new Gtk.Label (_("Source")) {
-            halign = Gtk.Align.START
-        };
-        source_header_label.add_css_class ("title-4");
+        /*************************************************/
+        /* Source                                        */
+        /*************************************************/
+        // TODO: Does this work?
+        var source_list = new Gtk.StringList ({
+            _("Microphone"),
+            _("System"),
+            _("Both"),
+        });
 
-        var source_label = new Gtk.Label (_("Record from:")) {
-            halign = Gtk.Align.END
-        };
-        source_combobox = new Ryokucha.DropDownText () {
-            halign = Gtk.Align.START
-        };
-        source_combobox.append ("mic", _("Microphone"));
-        source_combobox.append ("system", _("System"));
-        source_combobox.append ("both", _("Both"));
-
-        var mic_label = new Gtk.Label (_("Microphone:")) {
-            halign = Gtk.Align.END
+        var source_comborow = new Adw.ComboRow () {
+            title = _("Record From"),
+            model = source_list,
         };
 
-        var mic_combobox_factory = new Gtk.SignalListItemFactory ();
-        mic_combobox_factory.bind.connect (mic_combobox_factory_bind);
-        mic_combobox_factory.setup.connect (mic_combobox_factory_setup);
+        var mic_comborow_factory = new Gtk.SignalListItemFactory ();
+        mic_comborow_factory.bind.connect (mic_comborow_factory_bind);
+        mic_comborow_factory.setup.connect (mic_comborow_factory_setup);
 
-        mic_combobox = new Gtk.DropDown (device_manager.sources_list, null) {
-            halign = Gtk.Align.START,
-            factory = mic_combobox_factory,
-        };
-
-        var channels_label = new Gtk.Label (_("Channels:")) {
-            halign = Gtk.Align.END
-        };
-        var channels_combobox = new Ryokucha.DropDownText () {
-            halign = Gtk.Align.START
-        };
-        channels_combobox.append ("mono", _("Mono"));
-        channels_combobox.append ("stereo", _("Stereo"));
-
-        var timer_header_label = new Gtk.Label (_("Timer")) {
-            halign = Gtk.Align.START
-        };
-        timer_header_label.add_css_class ("title-4");
-
-        var delay_label = new Gtk.Label (_("Delay in seconds:")) {
-            halign = Gtk.Align.END
-        };
-        delay_spin = new Gtk.SpinButton.with_range (0, 15, 1) {
-            halign = Gtk.Align.START
+        var mic_comborow = new Adw.ComboRow () {
+            title = _("Microphone"),
+            model = device_manager.sources_list,
+            factory = mic_comborow_factory,
         };
 
-        var length_label = new Gtk.Label (_("Length in seconds:")) {
-            halign = Gtk.Align.END
+        var mono_toggle = new Adw.Toggle () {
+            name = "mono",
+            label = _("Mono"),
         };
-        var length_spin = new Gtk.SpinButton.with_range (0, 600, 1) {
-            halign = Gtk.Align.START
+        var stereo_toggle = new Adw.Toggle () {
+            name = "stereo",
+            label = _("Stereo"),
         };
-
-        var timer_size_group = new Gtk.SizeGroup (Gtk.SizeGroupMode.HORIZONTAL);
-        timer_size_group.add_widget (delay_spin);
-        timer_size_group.add_widget (length_spin);
-
-        var saving_header_label = new Gtk.Label (_("Saving")) {
-            halign = Gtk.Align.START
+        var chan_toggles = new Adw.ToggleGroup () {
+            valign = Gtk.Align.CENTER,
         };
-        saving_header_label.add_css_class ("title-4");
+        chan_toggles.add (mono_toggle);
+        chan_toggles.add (stereo_toggle);
 
-        var format_label = new Gtk.Label (_("Format:")) {
-            halign = Gtk.Align.END
+        var chan_togglerow = new Adw.ActionRow () {
+            title = _("Channels"),
         };
+        chan_togglerow.add_suffix (chan_toggles);
 
-        var format_combobox = new Ryokucha.DropDownText () {
-            halign = Gtk.Align.START
+        var source_group = new Adw.PreferencesGroup () {
+            title = _("Source"),
         };
-        format_combobox.append ("alac", _("ALAC"));
-        format_combobox.append ("flac", _("FLAC"));
-        format_combobox.append ("mp3", _("MP3"));
-        format_combobox.append ("ogg", _("Ogg Vorbis"));
-        format_combobox.append ("opus", _("Opus"));
-        format_combobox.append ("wav", _("WAV"));
+        source_group.add (source_comborow);
+        source_group.add (mic_comborow);
+        source_group.add (chan_togglerow);
 
-        var metadata_label = new Gtk.Label (_("Add metadata:")) {
-            halign = Gtk.Align.END,
-        };
-
-        var metadata_switch = new Gtk.Switch () {
-            halign = Gtk.Align.START,
+        /*************************************************/
+        /* Timer                                         */
+        /*************************************************/
+        var delay_spinrow = new Adw.SpinRow.with_range (0, 15, 1) {
+            title = _("Delay in Seconds"),
         };
 
-        var metadata_desc_label = new Gtk.Label (_("Add record year and your real name in recording files")) {
-            hexpand = true,
-            wrap = true,
-            xalign = 0,
+        var length_spinrow = new Adw.SpinRow.with_range (0, 600, 1) {
+            title = _("Length in Seconds"),
         };
 
-        var autosave_label = new Gtk.Label (_("Autosave:")) {
-            halign = Gtk.Align.END
+        var timer_group = new Adw.PreferencesGroup () {
+            title = _("Timer"),
+        };
+        timer_group.add (delay_spinrow);
+        timer_group.add (length_spinrow);
+
+        /*************************************************/
+        /* Saving                                        */
+        /*************************************************/
+        // TODO: Does this work?
+        var format_list = new Gtk.StringList ({
+            _("ALAC"),
+            _("FLAC"),
+            _("MP3"),
+            _("Ogg Vorbis"),
+            _("Opus"),
+            _("WAV"),
+        });
+
+        var format_comborow = new Adw.ComboRow () {
+            title = _("Format"),
+            model = format_list,
+        };
+
+        var metadata_switchrow = new Adw.SwitchRow () {
+            title = _("Add Metadata"),
+            subtitle = _("Add record year and your real name in recording files"),
         };
 
         autosave_switch = new Gtk.Switch () {
-            halign = Gtk.Align.START,
-            active = false
+            valign = Gtk.Align.CENTER,
+            active = false,
         };
 
         destination_chooser_button = new Widget.FolderChooserButton (
             _(DESTINATION_CHOOSER_DEFAULT_LABEL),
             _("Select Autosave Destination")
         ) {
-            halign = Gtk.Align.START,
+            valign = Gtk.Align.CENTER,
             tooltip_text = _("Select Autosave Destination")
         };
 
@@ -144,32 +139,35 @@ public class View.WelcomeView : AbstractView {
             destination_chooser_button.label = Path.get_basename (autosave_path);
         }
 
-        var content_area = new Gtk.Grid () {
-            column_spacing = 6,
-            row_spacing = 6,
-            vexpand = true,
+        var autosave_dest_row = new Adw.ActionRow () {
+            title = _("Destination"),
+            activatable_widget = destination_chooser_button,
         };
-        content_area.attach (source_header_label, 0, 0, 1, 1);
-        content_area.attach (source_label, 0, 1, 1, 1);
-        content_area.attach (source_combobox, 1, 1, 1, 1);
-        content_area.attach (mic_label, 0, 2, 1, 1);
-        content_area.attach (mic_combobox, 1, 2, 1, 1);
-        content_area.attach (channels_label, 0, 3, 1, 1);
-        content_area.attach (channels_combobox, 1, 3, 1, 1);
-        content_area.attach (timer_header_label, 0, 4, 1, 1);
-        content_area.attach (delay_label, 0, 5, 1, 1);
-        content_area.attach (delay_spin, 1, 5, 1, 1);
-        content_area.attach (length_label, 0, 6, 1, 1);
-        content_area.attach (length_spin, 1, 6, 1, 1);
-        content_area.attach (saving_header_label, 0, 7, 1, 1);
-        content_area.attach (format_label, 0, 8, 1, 1);
-        content_area.attach (format_combobox, 1, 8, 1, 1);
-        content_area.attach (metadata_label, 0, 9, 1, 1);
-        content_area.attach (metadata_switch, 1, 9, 1, 1);
-        content_area.attach (metadata_desc_label, 1, 10, 1, 1);
-        content_area.attach (autosave_label, 0, 11, 1, 1);
-        content_area.attach (autosave_switch, 1, 11, 1, 1);
-        content_area.attach (destination_chooser_button, 1, 12, 1, 1);
+        autosave_dest_row.add_suffix (destination_chooser_button);
+
+        autosave_expanderrow = new Adw.ExpanderRow () {
+            title = _("Autosave"),
+        };
+        autosave_expanderrow.add_suffix (autosave_switch);
+        autosave_expanderrow.add_row (autosave_dest_row);
+
+        var saving_group = new Adw.PreferencesGroup () {
+            title = _("Saving"),
+        };
+        saving_group.add (format_comborow);
+        saving_group.add (metadata_switchrow);
+        saving_group.add (autosave_expanderrow);
+
+        var content_area = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
+            vexpand = true,
+            margin_top = 6,
+            margin_bottom = 6,
+            margin_start = 6,
+            margin_end = 6,
+        };
+        content_area.append (source_group);
+        content_area.append (timer_group);
+        content_area.append (saving_group);
 
         var content_scrolled = new Gtk.ScrolledWindow () {
             child = content_area,
@@ -195,21 +193,24 @@ public class View.WelcomeView : AbstractView {
 
         append (toolbar_view);
 
-        Application.settings.bind ("delay", delay_spin, "value", SettingsBindFlags.DEFAULT);
-        Application.settings.bind ("length", length_spin, "value", SettingsBindFlags.DEFAULT);
-        Application.settings.bind ("source", source_combobox, "active-id", SettingsBindFlags.DEFAULT);
-        Application.settings.bind ("format", format_combobox, "active-id", SettingsBindFlags.DEFAULT);
-        Application.settings.bind ("add-metadata", metadata_switch, "active", SettingsBindFlags.DEFAULT);
-        Application.settings.bind ("channel", channels_combobox, "active-id", SettingsBindFlags.DEFAULT);
-        // Make mic_combobox insensitive if selected source is "system" and sensitive otherwise
-        source_combobox.bind_property ("active-id", mic_combobox, "sensitive",
+        Application.settings.bind ("delay", delay_spinrow, "value", SettingsBindFlags.DEFAULT);
+        Application.settings.bind ("length", length_spinrow, "value", SettingsBindFlags.DEFAULT);
+        Application.settings.bind ("add-metadata", metadata_switchrow, "active", SettingsBindFlags.DEFAULT);
+
+        // Make mic_comborow insensitive if selected source is system and sensitive otherwise
+        source_comborow.bind_property ("selected", mic_comborow, "sensitive",
             BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE,
             (binding, from_value, ref to_value) => {
-                var active_id = (string) from_value;
-                to_value.set_boolean (active_id != "system");
+                var selected = (uint) from_value;
+                to_value.set_boolean (selected != Define.SourceID.SYSTEM);
                 return true;
             }
         );
+
+#if 0
+        Application.settings.bind ("source", source_combobox, "active-id", SettingsBindFlags.DEFAULT);
+        Application.settings.bind ("format", format_combobox, "active-id", SettingsBindFlags.DEFAULT);
+        Application.settings.bind ("channel", channels_combobox, "active-id", SettingsBindFlags.DEFAULT);
         device_manager.bind_property ("default_source_pos", mic_combobox, "selected", BindingFlags.SYNC_CREATE);
         // TODO: Specify selected microphone not via DeviceManager which shouldn't know anything about UI
         mic_combobox.bind_property ("selected", device_manager, "selected_source_pos", BindingFlags.SYNC_CREATE);
@@ -223,7 +224,7 @@ public class View.WelcomeView : AbstractView {
                             // Only start recording when recording source is connected
                             bool is_connected = get_is_source_connected ();
                             if (is_connected) {
-                                start_recording ((uint) delay_spin.value);
+                                start_recording ((uint) delay_spinrow.value);
                             }
 
                             return Gdk.EVENT_STOP;
@@ -242,22 +243,27 @@ public class View.WelcomeView : AbstractView {
         source_combobox.changed.connect (() => {
             record_button.sensitive = get_is_source_connected ();
         });
+#endif
 
         autosave_switch.notify["active"].connect (toggle_autosave);
 
         destination_chooser_button.folder_set.connect (remember_autosave_dir);
 
         record_button.clicked.connect (() => {
-            start_recording ((uint) delay_spin.value);
+            start_recording ((uint) delay_spinrow.value);
         });
 
+#if 0
         device_manager.device_updated.connect (() => {
             record_button.sensitive = get_is_source_connected ();
         });
+#endif
     }
 
     private async void toggle_autosave () {
         if (autosave_switch.active) {
+            autosave_expanderrow.expanded = true;
+
             // Prevent the filechooser shown twice when enabling the autosave
             string autosave_dest = Application.settings.get_string ("autosave-destination");
             if (autosave_dest.length != 0) {
@@ -267,9 +273,12 @@ public class View.WelcomeView : AbstractView {
             // Let the user select the autosave destination
             bool ret = yield destination_chooser_button.present_chooser ();
             if (!ret) {
+                autosave_expanderrow.expanded = false;
                 autosave_switch.active = false;
             }
         } else {
+            autosave_expanderrow.expanded = false;
+
             // Clear the current destination and disable autosave
             Application.settings.reset ("autosave-destination");
             destination_chooser_button.label = _(DESTINATION_CHOOSER_DEFAULT_LABEL);
@@ -304,7 +313,7 @@ public class View.WelcomeView : AbstractView {
      *
      * @see Gtk.SignalListItemFactory.bind
      */
-    private void mic_combobox_factory_setup (Object object) {
+    private void mic_comborow_factory_setup (Object object) {
         var item = object as Gtk.ListItem;
 
         var content = new Gtk.Label (null) {
@@ -322,7 +331,7 @@ public class View.WelcomeView : AbstractView {
      *
      * @see Gtk.SignalListItemFactory.bind
      */
-    private void mic_combobox_factory_bind (Object object) {
+    private void mic_comborow_factory_bind (Object object) {
         var item = object as Gtk.ListItem;
         var model = item.item as Gst.Device;
         var content = item.child as Gtk.Label;
