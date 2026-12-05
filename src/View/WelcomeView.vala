@@ -12,12 +12,12 @@ public class View.WelcomeView : AbstractView {
 
     private unowned Manager.DeviceManager device_manager;
 
-    private Ryokucha.DropDownText source_combobox;
-    private Gtk.DropDown mic_combobox;
-    private Gtk.SpinButton delay_spin;
-    private Gtk.Switch autosave_switch;
+    private Adw.SwitchRow autosave_switchrow;
     private Widget.FolderChooserButton destination_chooser_button;
     private Gtk.Button record_button;
+
+    private Ryokucha.DropDownText source_combobox;
+    private Gtk.DropDown mic_combobox;
 
     public WelcomeView () {
     }
@@ -112,7 +112,7 @@ public class View.WelcomeView : AbstractView {
             model = format_list,
         };
 
-        var metadata_row = new Adw.SwitchRow () {
+        var metadata_switchrow = new Adw.SwitchRow () {
             title = _("Add Metadata"),
             subtitle = _("Add record year and your real name in recording files"),
         };
@@ -130,7 +130,7 @@ public class View.WelcomeView : AbstractView {
             // Clear no longer exists or invalid path and disable autosave
             Application.settings.reset ("autosave-destination");
         } else {
-            autosave_switch.active = true;
+            autosave_switchrow.active = true;
             destination_chooser_button.label = Path.get_basename (autosave_path);
         }
 
@@ -140,18 +140,18 @@ public class View.WelcomeView : AbstractView {
         };
         autosave_dest_row.add_suffix (destination_chooser_button);
 
-        var autosave_row = new Adw.ExpanderRow () {
+        var autosave_switchrow = new Adw.ExpanderRow () {
             title = _("Autosave"),
             show_enable_switch = true,
         };
-        autosave_row.add_row (autosave_dest_row);
+        autosave_switchrow.add_row (autosave_dest_row);
 
         var saving_group = new Adw.PreferencesGroup () {
             title = _("Saving"),
         };
         saving_group.add (format_row);
-        saving_group.add (metadata_row);
-        saving_group.add (autosave_row);
+        saving_group.add (metadata_switchrow);
+        saving_group.add (autosave_switchrow);
 
         var content_area = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
             vexpand = true,
@@ -188,12 +188,13 @@ public class View.WelcomeView : AbstractView {
 
         append (toolbar_view);
 
+        Application.settings.bind ("delay", delay_spinrow, "value", SettingsBindFlags.DEFAULT);
+        Application.settings.bind ("length", length_spinrow, "value", SettingsBindFlags.DEFAULT);
+        Application.settings.bind ("add-metadata", metadata_switchrow, "active", SettingsBindFlags.DEFAULT);
+
 #if 0
-        Application.settings.bind ("delay", delay_spin, "value", SettingsBindFlags.DEFAULT);
-        Application.settings.bind ("length", length_spin, "value", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("source", source_combobox, "active-id", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("format", format_combobox, "active-id", SettingsBindFlags.DEFAULT);
-        Application.settings.bind ("add-metadata", metadata_switch, "active", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("channel", channels_combobox, "active-id", SettingsBindFlags.DEFAULT);
         // Make mic_combobox insensitive if selected source is "system" and sensitive otherwise
         source_combobox.bind_property ("active-id", mic_combobox, "sensitive",
@@ -217,7 +218,7 @@ public class View.WelcomeView : AbstractView {
                             // Only start recording when recording source is connected
                             bool is_connected = get_is_source_connected ();
                             if (is_connected) {
-                                start_recording ((uint) delay_spin.value);
+                                start_recording ((uint) delay_spinrow.value);
                             }
 
                             return Gdk.EVENT_STOP;
@@ -236,15 +237,17 @@ public class View.WelcomeView : AbstractView {
         source_combobox.changed.connect (() => {
             record_button.sensitive = get_is_source_connected ();
         });
+#endif
 
-        autosave_switch.notify["active"].connect (toggle_autosave);
+        autosave_switchrow.notify["active"].connect (toggle_autosave);
 
         destination_chooser_button.folder_set.connect (remember_autosave_dir);
 
         record_button.clicked.connect (() => {
-            start_recording ((uint) delay_spin.value);
+            start_recording ((uint) delay_spinrow.value);
         });
 
+#if 0
         device_manager.device_updated.connect (() => {
             record_button.sensitive = get_is_source_connected ();
         });
@@ -252,7 +255,7 @@ public class View.WelcomeView : AbstractView {
     }
 
     private async void toggle_autosave () {
-        if (autosave_switch.active) {
+        if (autosave_switchrow.active) {
             // Prevent the filechooser shown twice when enabling the autosave
             string autosave_dest = Application.settings.get_string ("autosave-destination");
             if (autosave_dest.length != 0) {
@@ -262,7 +265,7 @@ public class View.WelcomeView : AbstractView {
             // Let the user select the autosave destination
             bool ret = yield destination_chooser_button.present_chooser ();
             if (!ret) {
-                autosave_switch.active = false;
+                autosave_switchrow.active = false;
             }
         } else {
             // Clear the current destination and disable autosave
@@ -275,7 +278,7 @@ public class View.WelcomeView : AbstractView {
         string path = file.get_path ();
         Application.settings.set_string ("autosave-destination", path);
         destination_chooser_button.label = Path.get_basename (path);
-        autosave_switch.active = true;
+        autosave_switchrow.active = true;
     }
 
     private bool get_is_source_connected () {
