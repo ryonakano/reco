@@ -74,20 +74,28 @@ public class Widget.ComboRow : Adw.ComboRow {
      */
     private class ListWidget : Gtk.Box {
         public Gtk.Label label { get; construct; }
-        public Gtk.Image selected_icon { get; construct; }
+        public Gtk.Revealer icon_revealer { get; construct; }
 
         construct {
             label = new Gtk.Label (null) {
                 halign = Gtk.Align.START,
             };
 
-            selected_icon = new Gtk.Image.from_icon_name ("object-select-symbolic") {
-                visible = true,
+            var selected_icon = new Gtk.Image.from_icon_name ("object-select-symbolic");
+
+            /*
+             * Use a revealer instead of changing visibility of the icon without it
+             * because size for an invisible widget is not allocated in GTK,
+             * causing width of the popover changes depending on the selected list item
+             * differing the behavior of Adw.ComboRow with just a Gtk.StringList.
+             */
+            icon_revealer = new Gtk.Revealer () {
+                child = selected_icon,
             };
 
             orientation = Gtk.Orientation.HORIZONTAL;
             append (label);
-            append (selected_icon);
+            append (icon_revealer);
         }
     }
 
@@ -123,8 +131,8 @@ public class Widget.ComboRow : Adw.ComboRow {
             unowned Gtk.Label label = widget.label;
             label.label = item.display_text;
 
-            unowned Gtk.Image selected_icon = widget.selected_icon;
-            item.bind_property ("is_selected", selected_icon, "visible", BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
+            unowned Gtk.Revealer icon_revealer = widget.icon_revealer;
+            item.bind_property ("is_selected", icon_revealer, "reveal_child", BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
         });
 
         this.factory = button_factory;
