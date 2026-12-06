@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.ryonakano.reco\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-23 12:12+0900\n"
+"POT-Creation-Date: 2026-12-06 17:27+0900\n"
 "PO-Revision-Date: 2026-07-04 20:01+0000\n"
 "Last-Translator: Pavel Borecki <pavel.borecki@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/rosp/reco/cs/>\n"
@@ -224,16 +224,16 @@ msgstr ""
 msgid "Recording is ongoing"
 msgstr ""
 
-#: src/MainWindow.vala:492
+#: src/MainWindow.vala:498
 msgid "Failed to Open Folder"
 msgstr ""
 
-#: src/MainWindow.vala:493
+#: src/MainWindow.vala:499
 #, c-format
 msgid "Unable to open folder containing \"%s\""
 msgstr ""
 
-#: src/MainWindow.vala:546
+#: src/MainWindow.vala:552
 msgid "_Close"
 msgstr ""
 
@@ -271,103 +271,107 @@ msgstr ""
 msgid "Destination…"
 msgstr ""
 
-#: src/View/WelcomeView.vala:28
-msgid "Source"
-msgstr ""
-
-#: src/View/WelcomeView.vala:33
-msgid "Record from:"
-msgstr ""
-
-#: src/View/WelcomeView.vala:39
+#: src/View/WelcomeView.vala:31
 msgid "Microphone"
 msgstr ""
 
-#: src/View/WelcomeView.vala:40
+#: src/View/WelcomeView.vala:32
 msgid "System"
 msgstr ""
 
-#: src/View/WelcomeView.vala:41
+#: src/View/WelcomeView.vala:33
 msgid "Both"
 msgstr ""
 
-#: src/View/WelcomeView.vala:43
-msgid "Microphone:"
+#: src/View/WelcomeView.vala:36
+msgid "_Record From"
 msgstr ""
 
-#: src/View/WelcomeView.vala:56
-msgid "Channels:"
+#: src/View/WelcomeView.vala:46
+msgid "_Microphone"
 msgstr ""
 
-#: src/View/WelcomeView.vala:62
-msgid "Mono"
+#: src/View/WelcomeView.vala:54
+msgid "Mo_no"
 msgstr ""
 
-#: src/View/WelcomeView.vala:63
-msgid "Stereo"
+#: src/View/WelcomeView.vala:59
+msgid "_Stereo"
 msgstr ""
 
-#: src/View/WelcomeView.vala:65
+#: src/View/WelcomeView.vala:69
+msgid "Channels"
+msgstr ""
+
+#: src/View/WelcomeView.vala:74
+msgid "Source"
+msgstr ""
+
+#: src/View/WelcomeView.vala:84
+msgid "_Delay in Seconds"
+msgstr ""
+
+#: src/View/WelcomeView.vala:89
+msgid "_Length in Seconds"
+msgstr ""
+
+#: src/View/WelcomeView.vala:94
 msgid "Timer"
 msgstr ""
 
-#: src/View/WelcomeView.vala:70
-msgid "Delay in seconds:"
-msgstr ""
-
-#: src/View/WelcomeView.vala:77
-msgid "Length in seconds:"
-msgstr ""
-
-#: src/View/WelcomeView.vala:88
-msgid "Saving"
-msgstr ""
-
-#: src/View/WelcomeView.vala:93
-msgid "Format:"
-msgstr ""
-
-#: src/View/WelcomeView.vala:100
+#: src/View/WelcomeView.vala:103
 msgid "ALAC"
 msgstr ""
 
-#: src/View/WelcomeView.vala:101
+#: src/View/WelcomeView.vala:104
 msgid "FLAC"
 msgstr ""
 
-#: src/View/WelcomeView.vala:102
+#: src/View/WelcomeView.vala:105
 msgid "MP3"
 msgstr ""
 
-#: src/View/WelcomeView.vala:103
+#: src/View/WelcomeView.vala:106
 msgid "Ogg Vorbis"
 msgstr ""
 
-#: src/View/WelcomeView.vala:104
+#: src/View/WelcomeView.vala:107
 msgid "Opus"
 msgstr ""
 
-#: src/View/WelcomeView.vala:105
+#: src/View/WelcomeView.vala:108
 msgid "WAV"
 msgstr ""
 
-#: src/View/WelcomeView.vala:107
-msgid "Add metadata:"
+#: src/View/WelcomeView.vala:111
+msgid "_Format"
 msgstr ""
 
-#: src/View/WelcomeView.vala:115
+#: src/View/WelcomeView.vala:117
+msgid "Add _Metadata"
+msgstr ""
+
+#: src/View/WelcomeView.vala:119
 msgid "Add record year and your real name in recording files"
 msgstr ""
 
-#: src/View/WelcomeView.vala:121
-msgid "Autosave:"
+#: src/View/WelcomeView.vala:123
+msgid "_Autosave"
 msgstr ""
 
-#: src/View/WelcomeView.vala:132 src/View/WelcomeView.vala:135
+#: src/View/WelcomeView.vala:130 src/View/WelcomeView.vala:133
 msgid "Select Autosave Destination"
 msgstr ""
 
-#: src/View/WelcomeView.vala:180
+#: src/View/WelcomeView.vala:146
+msgid "_Destination"
+msgstr ""
+
+#: src/View/WelcomeView.vala:153
+msgid "Saving"
+msgstr ""
+
+#: src/View/WelcomeView.vala:177
 msgid "Start Recording"
 msgstr ""
 

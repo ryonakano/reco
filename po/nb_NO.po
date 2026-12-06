@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.ryonakano.reco\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-23 12:12+0900\n"
+"POT-Creation-Date: 2026-12-06 17:27+0900\n"
 "PO-Revision-Date: 2024-05-03 10:45+0000\n"
 "Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/rosp/"
-"reco/nb_NO/>\n"
+"reco/nb/>\n"
 "Language: nb_NO\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -259,17 +259,17 @@ msgstr "Opptaksvisning"
 msgid "Recording is ongoing"
 msgstr "Opptak pågår"
 
-#: src/MainWindow.vala:492
+#: src/MainWindow.vala:498
 #, fuzzy
 msgid "Failed to Open Folder"
 msgstr "Kunne ikke lagre opptak"
 
-#: src/MainWindow.vala:493
+#: src/MainWindow.vala:499
 #, c-format
 msgid "Unable to open folder containing \"%s\""
 msgstr ""
 
-#: src/MainWindow.vala:546
+#: src/MainWindow.vala:552
 msgid "_Close"
 msgstr ""
 
@@ -323,107 +323,126 @@ msgstr "Sett opptak på pause"
 msgid "Destination…"
 msgstr "Velg mål …"
 
-#: src/View/WelcomeView.vala:28
-msgid "Source"
-msgstr "Kilde"
-
-#: src/View/WelcomeView.vala:33
-msgid "Record from:"
-msgstr "Ta opp fra:"
-
-#: src/View/WelcomeView.vala:39
+#: src/View/WelcomeView.vala:31
 msgid "Microphone"
 msgstr "Mikrofon"
 
-#: src/View/WelcomeView.vala:40
+#: src/View/WelcomeView.vala:32
 msgid "System"
 msgstr "System"
 
-#: src/View/WelcomeView.vala:41
+#: src/View/WelcomeView.vala:33
 msgid "Both"
 msgstr "Begge"
 
-#: src/View/WelcomeView.vala:43
+#: src/View/WelcomeView.vala:36
 #, fuzzy
-msgid "Microphone:"
+#| msgid "Record from:"
+msgid "_Record From"
+msgstr "Ta opp fra:"
+
+#: src/View/WelcomeView.vala:46
+#, fuzzy
+#| msgid "Microphone"
+msgid "_Microphone"
 msgstr "Mikrofon"
 
-#: src/View/WelcomeView.vala:56
-msgid "Channels:"
-msgstr "Kanaler:"
+#: src/View/WelcomeView.vala:54
+msgid "Mo_no"
+msgstr ""
 
-#: src/View/WelcomeView.vala:62
-msgid "Mono"
-msgstr "Mono"
-
-#: src/View/WelcomeView.vala:63
-msgid "Stereo"
+#: src/View/WelcomeView.vala:59
+#, fuzzy
+#| msgid "Stereo"
+msgid "_Stereo"
 msgstr "Stereo"
 
-#: src/View/WelcomeView.vala:65
+#: src/View/WelcomeView.vala:69
+#, fuzzy
+#| msgid "Channels:"
+msgid "Channels"
+msgstr "Kanaler:"
+
+#: src/View/WelcomeView.vala:74
+msgid "Source"
+msgstr "Kilde"
+
+#: src/View/WelcomeView.vala:84
+#, fuzzy
+#| msgid "Delay in seconds:"
+msgid "_Delay in Seconds"
+msgstr "Forsinkelse i sekunder:"
+
+#: src/View/WelcomeView.vala:89
+#, fuzzy
+#| msgid "Length in seconds:"
+msgid "_Length in Seconds"
+msgstr "Lengde i sekunder:"
+
+#: src/View/WelcomeView.vala:94
 msgid "Timer"
 msgstr "Tidsur"
 
-#: src/View/WelcomeView.vala:70
-msgid "Delay in seconds:"
-msgstr "Forsinkelse i sekunder:"
-
-#: src/View/WelcomeView.vala:77
-msgid "Length in seconds:"
-msgstr "Lengde i sekunder:"
-
-#: src/View/WelcomeView.vala:88
-#, fuzzy
-msgid "Saving"
-msgstr "Lagring"
-
-#: src/View/WelcomeView.vala:93
-msgid "Format:"
-msgstr "Format:"
-
-#: src/View/WelcomeView.vala:100
+#: src/View/WelcomeView.vala:103
 msgid "ALAC"
 msgstr "ALAC"
 
-#: src/View/WelcomeView.vala:101
+#: src/View/WelcomeView.vala:104
 msgid "FLAC"
 msgstr "FLAC"
 
-#: src/View/WelcomeView.vala:102
+#: src/View/WelcomeView.vala:105
 msgid "MP3"
 msgstr "MP3"
 
-#: src/View/WelcomeView.vala:103
+#: src/View/WelcomeView.vala:106
 msgid "Ogg Vorbis"
 msgstr "Ogg Vorbis"
 
-#: src/View/WelcomeView.vala:104
+#: src/View/WelcomeView.vala:107
 msgid "Opus"
 msgstr "Opus"
 
-#: src/View/WelcomeView.vala:105
+#: src/View/WelcomeView.vala:108
 msgid "WAV"
 msgstr "WAV"
 
-#: src/View/WelcomeView.vala:107
-msgid "Add metadata:"
+#: src/View/WelcomeView.vala:111
+#, fuzzy
+#| msgid "Format:"
+msgid "_Format"
+msgstr "Format:"
+
+#: src/View/WelcomeView.vala:117
+msgid "Add _Metadata"
 msgstr ""
 
-#: src/View/WelcomeView.vala:115
+#: src/View/WelcomeView.vala:119
 msgid "Add record year and your real name in recording files"
 msgstr ""
 
-#: src/View/WelcomeView.vala:121
-msgid "Autosave:"
+#: src/View/WelcomeView.vala:123
+msgid "_Autosave"
 msgstr ""
 
-#: src/View/WelcomeView.vala:132 src/View/WelcomeView.vala:135
+#: src/View/WelcomeView.vala:130 src/View/WelcomeView.vala:133
 #, fuzzy
 #| msgid "Select destination…"
 msgid "Select Autosave Destination"
 msgstr "Velg mål …"
 
-#: src/View/WelcomeView.vala:180
+#: src/View/WelcomeView.vala:146
+#, fuzzy
+#| msgid "Select destination…"
+msgid "_Destination"
+msgstr "Velg mål …"
+
+#: src/View/WelcomeView.vala:153
+#, fuzzy
+msgid "Saving"
+msgstr "Lagring"
+
+#: src/View/WelcomeView.vala:177
 #, fuzzy
 #| msgid "Start recording"
 msgid "Start Recording"
@@ -447,3 +466,10 @@ msgstr ""
 #| msgid "Cancel recording"
 msgid "Canceling…"
 msgstr "Avbryt opptak"
+
+#, fuzzy
+#~ msgid "Microphone:"
+#~ msgstr "Mikrofon"
+
+#~ msgid "Mono"
+#~ msgstr "Mono"
