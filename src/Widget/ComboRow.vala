@@ -10,39 +10,39 @@
  * Example GSchema file:
  *
  * {{{
- *   <?xml version="1.0" encoding="UTF-8"?>
- *   <schemalist>
- *     <enum id="example-id">
- *       <value value="0" nick="foo"/>
- *       <value value="1" nick="bar"/>
- *       <value value="2" nick="baz"/>
- *     </enum>
+ * <?xml version="1.0" encoding="UTF-8"?>
+ * <schemalist>
+ *   <enum id="example-id">
+ *     <value value="0" nick="foo"/>
+ *     <value value="1" nick="bar"/>
+ *     <value value="2" nick="baz"/>
+ *   </enum>
  *
- *     <schema path="/com/example/yourapp/" id="com.example.yourapp">
- *       <key name="example-key" enum="example-id">
- *         <default>'foo'</default>
- *         <summary>Example key</summary>
- *       </key>
- *     </schema>
- *   </schemalist>
+ *   <schema path="/com/example/yourapp/" id="com.example.yourapp">
+ *     <key name="example-key" enum="example-id">
+ *       <default>'foo'</default>
+ *       <summary>Example key</summary>
+ *     </key>
+ *   </schema>
+ * </schemalist>
  * }}}
  *
  * Example Vala code:
  *
  * {{{
- *   var list_store = new ListStore (typeof (Model.StringIdListItem));
- *   list_store.append (new Model.StringIdListItem ("foo", _("Foo")));
- *   list_store.append (new Model.StringIdListItem ("bar", _("Bar")));
- *   list_store.append (new Model.StringIdListItem ("baz", _("Baz")));
+ * var list_store = new ListStore (typeof (Model.StringIdListItem));
+ * list_store.append (new Model.StringIdListItem ("foo", _("Foo")));
+ * list_store.append (new Model.StringIdListItem ("bar", _("Bar")));
+ * list_store.append (new Model.StringIdListItem ("baz", _("Baz")));
  *
- *   var comborow = new Widget.ComboRow () {
- *       title = _("Example of ComboRow"),
- *       subtitle = _("Some description."),
- *       model = list_store,
- *   };
+ * var comborow = new Widget.ComboRow () {
+ *     title = _("Example of ComboRow"),
+ *     subtitle = _("Some description."),
+ *     model = list_store,
+ * };
  *
- *   var settings = new Settings ("com.example.yourapp");
- *   settings.bind ("example-key", comborow, "active-id", SettingsBindFlags.DEFAULT);
+ * var settings = new Settings ("com.example.yourapp");
+ * settings.bind ("example-key", comborow, "active-id", SettingsBindFlags.DEFAULT);
  * }}}
  *
  * @see Model.StringIdListItem
