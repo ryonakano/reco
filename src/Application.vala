@@ -123,7 +123,7 @@ public class Application : Adw.Application {
             // Apply elementary stylesheet instead of default Adwaita stylesheet
             Granite.init ();
         }
-#endif
+#endif /* USE_GRANITE */
 
         base.startup ();
 

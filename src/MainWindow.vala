@@ -541,7 +541,7 @@ public class MainWindow : Adw.ApplicationWindow {
 
             return;
         }
-#endif
+#endif /* USE_GRANITE */
 
         string body_text = secondary_text;
         if (detailed_text != null) {
