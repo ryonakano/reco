@@ -33,7 +33,8 @@ public class View.WelcomeView : AbstractView {
         source_list.append (new Model.StringIdListItem ("both", _("Both")));
 
         source_comborow = new Widget.ComboRow () {
-            title = _("Record From"),
+            title = _("_Record From"),
+            use_underline = true,
             model = source_list,
         };
 
@@ -42,18 +43,21 @@ public class View.WelcomeView : AbstractView {
         mic_comborow_factory.setup.connect (mic_comborow_factory_setup);
 
         var mic_comborow = new Adw.ComboRow () {
-            title = _("Microphone"),
+            title = _("_Microphone"),
+            use_underline = true,
             model = device_manager.sources_list,
             factory = mic_comborow_factory,
         };
 
         var mono_toggle = new Adw.Toggle () {
             name = "mono",
-            label = _("Mono"),
+            label = _("Mo_no"),
+            use_underline = true,
         };
         var stereo_toggle = new Adw.Toggle () {
             name = "stereo",
-            label = _("Stereo"),
+            label = _("_Stereo"),
+            use_underline = true,
         };
         var chan_toggles = new Adw.ToggleGroup () {
             valign = Gtk.Align.CENTER,
@@ -77,11 +81,13 @@ public class View.WelcomeView : AbstractView {
         /* Timer                                         */
         /*************************************************/
         delay_spinrow = new Adw.SpinRow.with_range (0, 15, 1) {
-            title = _("Delay in Seconds"),
+            title = _("_Delay in Seconds"),
+            use_underline = true,
         };
 
         var length_spinrow = new Adw.SpinRow.with_range (0, 600, 1) {
-            title = _("Length in Seconds"),
+            title = _("_Length in Seconds"),
+            use_underline = true,
         };
 
         var timer_group = new Adw.PreferencesGroup () {
@@ -102,17 +108,20 @@ public class View.WelcomeView : AbstractView {
         format_list.append (new Model.StringIdListItem ("wav", _("WAV")));
 
         var format_comborow = new Widget.ComboRow () {
-            title = _("Format"),
+            title = _("_Format"),
+            use_underline = true,
             model = format_list,
         };
 
         var metadata_switchrow = new Adw.SwitchRow () {
-            title = _("Add Metadata"),
+            title = _("Add _Metadata"),
+            use_underline = true,
             subtitle = _("Add record year and your real name in recording files"),
         };
 
         autosave_switchrow = new Adw.SwitchRow () {
-            title = _("Autosave"),
+            title = _("_Autosave"),
+            use_underline = true,
             active = false,
         };
 
@@ -134,7 +143,8 @@ public class View.WelcomeView : AbstractView {
         }
 
         var autosave_dest_row = new Adw.ActionRow () {
-            title = _("Destination"),
+            title = _("_Destination"),
+            use_underline = true,
             activatable_widget = destination_chooser_button,
         };
         autosave_dest_row.add_suffix (destination_chooser_button);
