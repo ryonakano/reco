@@ -187,6 +187,7 @@ public class View.WelcomeView : AbstractView {
 
         Application.settings.bind ("delay", delay_spinrow, "value", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("length", length_spinrow, "value", SettingsBindFlags.DEFAULT);
+        Application.settings.bind ("channel", chan_toggles, "active-name", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("source", source_comborow, "active-id", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("add-metadata", metadata_switchrow, "active", SettingsBindFlags.DEFAULT);
 
@@ -205,7 +206,6 @@ public class View.WelcomeView : AbstractView {
 
 #if 0
         Application.settings.bind ("format", format_combobox, "active-id", SettingsBindFlags.DEFAULT);
-        Application.settings.bind ("channel", channels_combobox, "active-id", SettingsBindFlags.DEFAULT);
         device_manager.bind_property ("default_source_pos", mic_combobox, "selected", BindingFlags.SYNC_CREATE);
         // TODO: Specify selected microphone not via DeviceManager which shouldn't know anything about UI
         mic_combobox.bind_property ("selected", device_manager, "selected_source_pos", BindingFlags.SYNC_CREATE);
