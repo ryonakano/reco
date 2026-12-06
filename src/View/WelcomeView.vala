@@ -13,6 +13,7 @@ public class View.WelcomeView : AbstractView {
     private unowned Manager.DeviceManager device_manager;
 
     private Widget.ComboRow source_comborow;
+    private Adw.SpinRow delay_spinrow;
     private Adw.SwitchRow autosave_switchrow;
     private Widget.FolderChooserButton destination_chooser_button;
     private Gtk.Button record_button;
@@ -75,7 +76,7 @@ public class View.WelcomeView : AbstractView {
         /*************************************************/
         /* Timer                                         */
         /*************************************************/
-        var delay_spinrow = new Adw.SpinRow.with_range (0, 15, 1) {
+        delay_spinrow = new Adw.SpinRow.with_range (0, 15, 1) {
             title = _("Delay in Seconds"),
         };
 
