@@ -132,7 +132,8 @@ public class Widget.ComboRow : Adw.ComboRow {
             label.label = item.display_text;
 
             unowned Gtk.Revealer icon_revealer = widget.icon_revealer;
-            item.bind_property ("is_selected", icon_revealer, "reveal_child", BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
+            item.bind_property ("is_selected", icon_revealer, "reveal_child",
+                                BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
         });
 
         this.factory = button_factory;
