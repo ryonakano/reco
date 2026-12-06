@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: com.github.ryonakano.reco\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-06 17:27+0900\n"
-"PO-Revision-Date: 2026-05-01 19:09+0000\n"
+"PO-Revision-Date: 2026-12-07 12:51+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/rosp/reco/et/>\n"
 "Language: et\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17.1\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: data/reco.desktop.in.in:2
 msgid "@APP_NAME@"
@@ -302,48 +302,36 @@ msgid "Both"
 msgstr "Mõlemad"
 
 #: src/View/WelcomeView.vala:36
-#, fuzzy
-#| msgid "Record from:"
 msgid "_Record From"
-msgstr "Helivoo allikas:"
+msgstr "_Helivoo allikas"
 
 #: src/View/WelcomeView.vala:46
-#, fuzzy
-#| msgid "Microphone"
 msgid "_Microphone"
-msgstr "Mikrofon"
+msgstr "_Mikrofon"
 
 #: src/View/WelcomeView.vala:54
 msgid "Mo_no"
-msgstr ""
+msgstr "Mo_no"
 
 #: src/View/WelcomeView.vala:59
-#, fuzzy
-#| msgid "Stereo"
 msgid "_Stereo"
-msgstr "Stereo"
+msgstr "_Stereo"
 
 #: src/View/WelcomeView.vala:69
-#, fuzzy
-#| msgid "Channels:"
 msgid "Channels"
-msgstr "Kanalid:"
+msgstr "Kanalid"
 
 #: src/View/WelcomeView.vala:74
 msgid "Source"
 msgstr "Heliallikas"
 
 #: src/View/WelcomeView.vala:84
-#, fuzzy
-#| msgid "Delay in seconds:"
 msgid "_Delay in Seconds"
-msgstr "Eelnev viivitus sekundites:"
+msgstr "_Eelnev viivitus sekundites"
 
 #: src/View/WelcomeView.vala:89
-#, fuzzy
-#| msgid "Length in seconds:"
 msgid "_Length in Seconds"
-msgstr "Salvestuse kestus sekundites:"
+msgstr "Sa_lvestuse kestus sekundites"
 
 #: src/View/WelcomeView.vala:94
 msgid "Timer"
@@ -374,36 +362,28 @@ msgid "WAV"
 msgstr "WAV"
 
 #: src/View/WelcomeView.vala:111
-#, fuzzy
-#| msgid "Format:"
 msgid "_Format"
-msgstr "Vorming:"
+msgstr "_Vorming"
 
 #: src/View/WelcomeView.vala:117
-#, fuzzy
-#| msgid "Add metadata:"
 msgid "Add _Metadata"
-msgstr "Lisa metateave:"
+msgstr "Lisa _metateave"
 
 #: src/View/WelcomeView.vala:119
 msgid "Add record year and your real name in recording files"
 msgstr "Lisa salvestiste failidesse salvestuse aasta ja oma tegelik nimi"
 
 #: src/View/WelcomeView.vala:123
-#, fuzzy
-#| msgid "Autosave:"
 msgid "_Autosave"
-msgstr "Automaatne salvestus:"
+msgstr "_Automaatne salvestus"
 
 #: src/View/WelcomeView.vala:130 src/View/WelcomeView.vala:133
 msgid "Select Autosave Destination"
 msgstr "Vali automaatse salvestamise kaust"
 
 #: src/View/WelcomeView.vala:146
-#, fuzzy
-#| msgid "Destination…"
 msgid "_Destination"
-msgstr "Sihtkaust…"
+msgstr "_Sihtkaust"
 
 #: src/View/WelcomeView.vala:153
 msgid "Saving"
