@@ -178,7 +178,7 @@ public class Widget.ComboRow : Adw.ComboRow {
         return true;
     }
 
-    private void update_combo_list_selected_icon (ParamSpec pspec) {
+    private void update_combo_list_selected_icon () {
         for (uint i = 0; i < model.get_n_items (); i++) {
             var item = (Model.StringIdListItem) model.get_object (i);
             item.is_selected = (i == selected);
