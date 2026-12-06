@@ -17,8 +17,6 @@ public class View.WelcomeView : AbstractView {
     private Widget.FolderChooserButton destination_chooser_button;
     private Gtk.Button record_button;
 
-    private Gtk.DropDown mic_combobox;
-
     public WelcomeView () {
     }
 
@@ -189,7 +187,6 @@ public class View.WelcomeView : AbstractView {
         Application.settings.bind ("format", format_comborow, "active-id", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("add-metadata", metadata_switchrow, "active", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("channel", chan_toggles, "active-name", SettingsBindFlags.DEFAULT);
-
         // Make mic_comborow insensitive if selected source is system and sensitive otherwise
         source_comborow.bind_property ("selected", mic_comborow, "sensitive",
             BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE,
@@ -199,15 +196,11 @@ public class View.WelcomeView : AbstractView {
                 return true;
             }
         );
-
+        device_manager.bind_property ("default_source_pos", mic_comborow, "selected", BindingFlags.SYNC_CREATE);
+        // TODO: Specify selected microphone not via DeviceManager which shouldn't know anything about UI
+        mic_comborow.bind_property ("selected", device_manager, "selected_source_pos", BindingFlags.SYNC_CREATE);
         autosave_switchrow.bind_property ("active", autosave_dest_row, "sensitive",
             BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
-
-#if 0
-        device_manager.bind_property ("default_source_pos", mic_combobox, "selected", BindingFlags.SYNC_CREATE);
-        // TODO: Specify selected microphone not via DeviceManager which shouldn't know anything about UI
-        mic_combobox.bind_property ("selected", device_manager, "selected_source_pos", BindingFlags.SYNC_CREATE);
-#endif
 
         var event_controller = new Gtk.EventControllerKey ();
         event_controller.key_pressed.connect ((keyval, keycode, state) => {
