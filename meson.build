@@ -52,7 +52,6 @@ dependencies = [
   dependency('libadwaita-1', version: '>= 1.8'),
   livechart_dep,
   dependency('pango'),
-  dependency('ryokucha', allow_fallback: get_option('use_submodule')),
 ]
 
 subdir('data')

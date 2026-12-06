@@ -12,11 +12,11 @@ public class View.WelcomeView : AbstractView {
 
     private unowned Manager.DeviceManager device_manager;
 
+    private Widget.ComboRow source_comborow;
     private Adw.SwitchRow autosave_switchrow;
     private Widget.FolderChooserButton destination_chooser_button;
     private Gtk.Button record_button;
 
-    private Ryokucha.DropDownText source_combobox;
     private Gtk.DropDown mic_combobox;
 
     public WelcomeView () {
@@ -28,14 +28,12 @@ public class View.WelcomeView : AbstractView {
         /*************************************************/
         /* Source                                        */
         /*************************************************/
-        // TODO: Does this work?
-        var source_list = new Gtk.StringList ({
-            _("Microphone"),
-            _("System"),
-            _("Both"),
-        });
+        var source_list = new ListStore (typeof (Model.StringIdListItem));
+        source_list.append (new Model.StringIdListItem ("mic", _("Microphone")));
+        source_list.append (new Model.StringIdListItem ("system", _("System")));
+        source_list.append (new Model.StringIdListItem ("both", _("Both")));
 
-        var source_comborow = new Adw.ComboRow () {
+        source_comborow = new Widget.ComboRow () {
             title = _("Record From"),
             model = source_list,
         };
@@ -189,6 +187,7 @@ public class View.WelcomeView : AbstractView {
 
         Application.settings.bind ("delay", delay_spinrow, "value", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("length", length_spinrow, "value", SettingsBindFlags.DEFAULT);
+        Application.settings.bind ("source", source_comborow, "active-id", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("add-metadata", metadata_switchrow, "active", SettingsBindFlags.DEFAULT);
 
         // Make mic_comborow insensitive if selected source is system and sensitive otherwise
@@ -205,12 +204,12 @@ public class View.WelcomeView : AbstractView {
             BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
 
 #if 0
-        Application.settings.bind ("source", source_combobox, "active-id", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("format", format_combobox, "active-id", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("channel", channels_combobox, "active-id", SettingsBindFlags.DEFAULT);
         device_manager.bind_property ("default_source_pos", mic_combobox, "selected", BindingFlags.SYNC_CREATE);
         // TODO: Specify selected microphone not via DeviceManager which shouldn't know anything about UI
         mic_combobox.bind_property ("selected", device_manager, "selected_source_pos", BindingFlags.SYNC_CREATE);
+#endif
 
         var event_controller = new Gtk.EventControllerKey ();
         event_controller.key_pressed.connect ((keyval, keycode, state) => {
@@ -237,11 +236,9 @@ public class View.WelcomeView : AbstractView {
         });
         ((Gtk.Widget) this).add_controller (event_controller);
 
-        source_combobox.changed.connect (() => {
+        source_comborow.notify["selected"].connect (() => {
             record_button.sensitive = get_is_source_connected ();
         });
-#endif
-
         autosave_switchrow.notify["active"].connect (toggle_autosave);
 
         destination_chooser_button.folder_set.connect (remember_autosave_dir);
@@ -250,11 +247,9 @@ public class View.WelcomeView : AbstractView {
             start_recording ((uint) delay_spinrow.value);
         });
 
-#if 0
         device_manager.device_updated.connect (() => {
             record_button.sensitive = get_is_source_connected ();
         });
-#endif
     }
 
     private async void toggle_autosave () {
@@ -285,12 +280,12 @@ public class View.WelcomeView : AbstractView {
     }
 
     private bool get_is_source_connected () {
-        switch (source_combobox.active_id) {
-            case "mic":
+        switch (source_comborow.selected) {
+            case Define.SourceID.MIC:
                 return (device_manager.sources_list.n_items > 0);
-            case "system":
+            case Define.SourceID.SYSTEM:
                 return (device_manager.default_monitor != null);
-            case "both":
+            case Define.SourceID.BOTH:
                 return (device_manager.sources_list.n_items > 0) && (device_manager.default_monitor != null);
             default:
                 assert_not_reached ();
