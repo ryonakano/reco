@@ -517,8 +517,8 @@ public class MainWindow : Adw.ApplicationWindow {
         // A MainLoop to wait for user confirmation and interaction with the dialog
         var response_loop = new MainLoop ();
 
-        if (Util.is_on_pantheon ()) {
 #if USE_GRANITE
+        if (Util.is_on_pantheon ()) {
             var error_dialog = new Granite.MessageDialog.with_image_from_icon_name (
                 primary_text,
                 secondary_text,
@@ -538,24 +538,26 @@ public class MainWindow : Adw.ApplicationWindow {
             });
             error_dialog.present ();
             response_loop.run ();
-#endif
-        } else {
-            string body_text = secondary_text;
-            if (detailed_text != null) {
-                body_text = "%s\n\n%s".printf (secondary_text, detailed_text);
-            }
 
-            var error_dialog = new Adw.AlertDialog (primary_text, body_text) {
-                default_response = Define.ErrorDialogResponseID.CLOSE,
-                close_response = Define.ErrorDialogResponseID.CLOSE,
-            };
-            error_dialog.add_response (Define.ErrorDialogResponseID.CLOSE, _("_Close"));
-            error_dialog.response.connect ((response) => {
-                error_dialog.destroy ();
-                response_loop.quit ();
-            });
-            error_dialog.present (this);
-            response_loop.run ();
+            return;
         }
+#endif
+
+        string body_text = secondary_text;
+        if (detailed_text != null) {
+            body_text = "%s\n\n%s".printf (secondary_text, detailed_text);
+        }
+
+        var error_dialog = new Adw.AlertDialog (primary_text, body_text) {
+            default_response = Define.ErrorDialogResponseID.CLOSE,
+            close_response = Define.ErrorDialogResponseID.CLOSE,
+        };
+        error_dialog.add_response (Define.ErrorDialogResponseID.CLOSE, _("_Close"));
+        error_dialog.response.connect ((response) => {
+            error_dialog.destroy ();
+            response_loop.quit ();
+        });
+        error_dialog.present (this);
+        response_loop.run ();
     }
 }
