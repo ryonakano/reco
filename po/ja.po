@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: com.github.ryonakano.reco\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-06 17:27+0900\n"
-"PO-Revision-Date: 2026-05-02 16:26+0000\n"
+"PO-Revision-Date: 2026-12-06 08:33+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/rosp/reco/ja/>\n"
 "Language: ja\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.17.1\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: data/reco.desktop.in.in:2
 msgid "@APP_NAME@"
@@ -298,48 +298,36 @@ msgid "Both"
 msgstr "両方"
 
 #: src/View/WelcomeView.vala:36
-#, fuzzy
-#| msgid "Record from:"
 msgid "_Record From"
-msgstr "録音元:"
+msgstr "録音元(_R)"
 
 #: src/View/WelcomeView.vala:46
-#, fuzzy
-#| msgid "Microphone"
 msgid "_Microphone"
-msgstr "マイク"
+msgstr "マイク(_M)"
 
 #: src/View/WelcomeView.vala:54
 msgid "Mo_no"
-msgstr ""
+msgstr "モノラル(_N)"
 
 #: src/View/WelcomeView.vala:59
-#, fuzzy
-#| msgid "Stereo"
 msgid "_Stereo"
-msgstr "ステレオ"
+msgstr "ステレオ(_S)"
 
 #: src/View/WelcomeView.vala:69
-#, fuzzy
-#| msgid "Channels:"
 msgid "Channels"
-msgstr "チャンネル:"
+msgstr "チャンネル"
 
 #: src/View/WelcomeView.vala:74
 msgid "Source"
 msgstr "録音元"
 
 #: src/View/WelcomeView.vala:84
-#, fuzzy
-#| msgid "Delay in seconds:"
 msgid "_Delay in Seconds"
-msgstr "遅延する秒数:"
+msgstr "遅延する秒数(_D)"
 
 #: src/View/WelcomeView.vala:89
-#, fuzzy
-#| msgid "Length in seconds:"
 msgid "_Length in Seconds"
-msgstr "録音する秒数:"
+msgstr "録音する秒数(_L)"
 
 #: src/View/WelcomeView.vala:94
 msgid "Timer"
@@ -370,36 +358,28 @@ msgid "WAV"
 msgstr "WAV"
 
 #: src/View/WelcomeView.vala:111
-#, fuzzy
-#| msgid "Format:"
 msgid "_Format"
-msgstr "形式:"
+msgstr "形式(_F)"
 
 #: src/View/WelcomeView.vala:117
-#, fuzzy
-#| msgid "Add metadata:"
 msgid "Add _Metadata"
-msgstr "メタデータを追加:"
+msgstr "メタデータを追加(_M)"
 
 #: src/View/WelcomeView.vala:119
 msgid "Add record year and your real name in recording files"
 msgstr "西暦とあなたの名前を録音ファイルに追加します"
 
 #: src/View/WelcomeView.vala:123
-#, fuzzy
-#| msgid "Autosave:"
 msgid "_Autosave"
-msgstr "自動保存:"
+msgstr "自動保存(_A)"
 
 #: src/View/WelcomeView.vala:130 src/View/WelcomeView.vala:133
 msgid "Select Autosave Destination"
 msgstr "自動保存先を選択"
 
 #: src/View/WelcomeView.vala:146
-#, fuzzy
-#| msgid "Destination…"
 msgid "_Destination"
-msgstr "保存先…"
+msgstr "保存先(_D)"
 
 #: src/View/WelcomeView.vala:153
 msgid "Saving"
