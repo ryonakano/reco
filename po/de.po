@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: com.github.ryonakano.reco\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-06 17:27+0900\n"
-"PO-Revision-Date: 2026-12-06 08:28+0000\n"
+"PO-Revision-Date: 2026-12-07 12:51+0000\n"
 "Last-Translator: FasteryXD <fasteryxd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/rosp/reco/de/>\n"
 "Language: de\n"
@@ -309,48 +309,36 @@ msgid "Both"
 msgstr "Beides"
 
 #: src/View/WelcomeView.vala:36
-#, fuzzy
-#| msgid "Record from:"
 msgid "_Record From"
-msgstr "Aufnahmequelle:"
+msgstr "_Aufnahmequelle"
 
 #: src/View/WelcomeView.vala:46
-#, fuzzy
-#| msgid "Microphone"
 msgid "_Microphone"
-msgstr "Mikrofon"
+msgstr "_Mikrofon"
 
 #: src/View/WelcomeView.vala:54
 msgid "Mo_no"
-msgstr ""
+msgstr "Mo_no"
 
 #: src/View/WelcomeView.vala:59
-#, fuzzy
-#| msgid "Stereo"
 msgid "_Stereo"
-msgstr "Stereo"
+msgstr "_Stereo"
 
 #: src/View/WelcomeView.vala:69
-#, fuzzy
-#| msgid "Channels:"
 msgid "Channels"
-msgstr "Kanäle:"
+msgstr "Kanäle"
 
 #: src/View/WelcomeView.vala:74
 msgid "Source"
 msgstr "Quelle"
 
 #: src/View/WelcomeView.vala:84
-#, fuzzy
-#| msgid "Delay in seconds:"
 msgid "_Delay in Seconds"
-msgstr "Verzögerung (Sekunden):"
+msgstr "_Verzögerung (Sekunden)"
 
 #: src/View/WelcomeView.vala:89
-#, fuzzy
-#| msgid "Length in seconds:"
 msgid "_Length in Seconds"
-msgstr "Dauer (Sekunden):"
+msgstr "_Dauer (Sekunden)"
 
 #: src/View/WelcomeView.vala:94
 msgid "Timer"
@@ -381,16 +369,12 @@ msgid "WAV"
 msgstr "WAV"
 
 #: src/View/WelcomeView.vala:111
-#, fuzzy
-#| msgid "Format:"
 msgid "_Format"
-msgstr "Format:"
+msgstr "_Format"
 
 #: src/View/WelcomeView.vala:117
-#, fuzzy
-#| msgid "Add metadata:"
 msgid "Add _Metadata"
-msgstr "Metadaten hinzufügen:"
+msgstr "_Metadaten hinzufügen"
 
 #: src/View/WelcomeView.vala:119
 msgid "Add record year and your real name in recording files"
@@ -398,20 +382,16 @@ msgstr ""
 "Ergänzt die Aufnahmedateien um das Aufnahmejahr und Ihren echten Namen."
 
 #: src/View/WelcomeView.vala:123
-#, fuzzy
-#| msgid "Autosave:"
 msgid "_Autosave"
-msgstr "Auto-Speichern:"
+msgstr "_Auto-Speichern"
 
 #: src/View/WelcomeView.vala:130 src/View/WelcomeView.vala:133
 msgid "Select Autosave Destination"
 msgstr "Speicherort auswählen"
 
 #: src/View/WelcomeView.vala:146
-#, fuzzy
-#| msgid "Destination…"
 msgid "_Destination"
-msgstr "Speicherort…"
+msgstr "_Speicherort"
 
 #: src/View/WelcomeView.vala:153
 msgid "Saving"
@@ -431,7 +411,7 @@ msgstr "Probleme?"
 
 #: src/Widget/SavingDialog.vala:41
 msgid "Just hang on until the file dialog appears"
-msgstr "Warten Sie, bis der Dateiauswahldialog erscheint."
+msgstr "Dateiauswahldialog abwarten"
 
 #: src/Widget/SavingDialog.vala:80
 msgid "Canceling…"
