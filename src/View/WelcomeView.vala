@@ -12,9 +12,8 @@ public class View.WelcomeView : AbstractView {
 
     private unowned Manager.DeviceManager device_manager;
 
-    private Gtk.Switch autosave_switch;
+    private Adw.SwitchRow autosave_switchrow;
     private Widget.FolderChooserButton destination_chooser_button;
-    private Adw.ExpanderRow autosave_expanderrow;
     private Gtk.Button record_button;
 
     private Ryokucha.DropDownText source_combobox;
@@ -117,8 +116,8 @@ public class View.WelcomeView : AbstractView {
             subtitle = _("Add record year and your real name in recording files"),
         };
 
-        autosave_switch = new Gtk.Switch () {
-            valign = Gtk.Align.CENTER,
+        autosave_switchrow = new Adw.SwitchRow () {
+            title = _("Autosave"),
             active = false,
         };
 
@@ -135,7 +134,7 @@ public class View.WelcomeView : AbstractView {
             // Clear no longer exists or invalid path and disable autosave
             Application.settings.reset ("autosave-destination");
         } else {
-            autosave_switch.active = true;
+            autosave_switchrow.active = true;
             destination_chooser_button.label = Path.get_basename (autosave_path);
         }
 
@@ -145,18 +144,13 @@ public class View.WelcomeView : AbstractView {
         };
         autosave_dest_row.add_suffix (destination_chooser_button);
 
-        autosave_expanderrow = new Adw.ExpanderRow () {
-            title = _("Autosave"),
-        };
-        autosave_expanderrow.add_suffix (autosave_switch);
-        autosave_expanderrow.add_row (autosave_dest_row);
-
         var saving_group = new Adw.PreferencesGroup () {
             title = _("Saving"),
         };
         saving_group.add (format_comborow);
         saving_group.add (metadata_switchrow);
-        saving_group.add (autosave_expanderrow);
+        saving_group.add (autosave_switchrow);
+        saving_group.add (autosave_dest_row);
 
         var content_area = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {
             vexpand = true,
@@ -207,6 +201,9 @@ public class View.WelcomeView : AbstractView {
             }
         );
 
+        autosave_switchrow.bind_property ("active", autosave_dest_row, "sensitive",
+            BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
+
 #if 0
         Application.settings.bind ("source", source_combobox, "active-id", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("format", format_combobox, "active-id", SettingsBindFlags.DEFAULT);
@@ -245,7 +242,7 @@ public class View.WelcomeView : AbstractView {
         });
 #endif
 
-        autosave_switch.notify["active"].connect (toggle_autosave);
+        autosave_switchrow.notify["active"].connect (toggle_autosave);
 
         destination_chooser_button.folder_set.connect (remember_autosave_dir);
 
@@ -261,9 +258,7 @@ public class View.WelcomeView : AbstractView {
     }
 
     private async void toggle_autosave () {
-        if (autosave_switch.active) {
-            autosave_expanderrow.expanded = true;
-
+        if (autosave_switchrow.active) {
             // Prevent the filechooser shown twice when enabling the autosave
             string autosave_dest = Application.settings.get_string ("autosave-destination");
             if (autosave_dest.length != 0) {
@@ -273,12 +268,9 @@ public class View.WelcomeView : AbstractView {
             // Let the user select the autosave destination
             bool ret = yield destination_chooser_button.present_chooser ();
             if (!ret) {
-                autosave_expanderrow.expanded = false;
-                autosave_switch.active = false;
+                autosave_switchrow.active = false;
             }
         } else {
-            autosave_expanderrow.expanded = false;
-
             // Clear the current destination and disable autosave
             Application.settings.reset ("autosave-destination");
             destination_chooser_button.label = _(DESTINATION_CHOOSER_DEFAULT_LABEL);
@@ -289,7 +281,7 @@ public class View.WelcomeView : AbstractView {
         string path = file.get_path ();
         Application.settings.set_string ("autosave-destination", path);
         destination_chooser_button.label = Path.get_basename (path);
-        autosave_switch.active = true;
+        autosave_switchrow.active = true;
     }
 
     private bool get_is_source_connected () {
