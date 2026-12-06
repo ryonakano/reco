@@ -7,8 +7,6 @@
  * A simple variant of [[https://valadoc.org/libadwaita-1/Adw.ComboRow.html|Adw.ComboRow]]
  * with easier integration with [[https://valadoc.org/gio-2.0/GLib.Settings.html|GLib.Settings]].
  *
- * @see Model.StringIdListItem
- *
  * Example GSchema file:
  *
  * {{{
@@ -46,6 +44,8 @@
  *   var settings = new Settings ("com.example.yourapp");
  *   settings.bind ("example-key", comborow, "active-id", SettingsBindFlags.DEFAULT);
  * }}}
+ *
+ * @see Model.StringIdListItem
  */
 public class Widget.ComboRow : Adw.ComboRow {
     /**
