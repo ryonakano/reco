@@ -231,6 +231,7 @@ public class View.WelcomeView : AbstractView {
         source_comborow.notify["selected"].connect (() => {
             record_button.sensitive = get_is_source_connected ();
         });
+
         autosave_switchrow.notify["active"].connect (toggle_autosave);
 
         destination_chooser_button.folder_set.connect (remember_autosave_dir);

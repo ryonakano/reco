@@ -142,7 +142,7 @@ public class Widget.ComboRow : Adw.ComboRow {
         bind_property ("selected", this, "active-id", BindingFlags.BIDIRECTIONAL,
                        selected_to_active_id, active_id_to_selected);
 
-        notify["selected"].connect (update_combo_list_selected_icon);
+        notify["selected"].connect (update_list_item_selected);
     }
 
     private bool selected_to_active_id (Binding _, Value _selected, ref Value _active_id) {
@@ -179,7 +179,7 @@ public class Widget.ComboRow : Adw.ComboRow {
         return true;
     }
 
-    private void update_combo_list_selected_icon () {
+    private void update_list_item_selected () {
         for (uint i = 0; i < model.get_n_items (); i++) {
             var item = (Model.StringIdListItem) model.get_object (i);
             item.is_selected = (i == selected);
