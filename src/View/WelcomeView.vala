@@ -94,17 +94,15 @@ public class View.WelcomeView : AbstractView {
         /*************************************************/
         /* Saving                                        */
         /*************************************************/
-        // TODO: Does this work?
-        var format_list = new Gtk.StringList ({
-            _("ALAC"),
-            _("FLAC"),
-            _("MP3"),
-            _("Ogg Vorbis"),
-            _("Opus"),
-            _("WAV"),
-        });
+        var format_list = new ListStore (typeof (Model.StringIdListItem));
+        format_list.append (new Model.StringIdListItem ("alac", _("ALAC")));
+        format_list.append (new Model.StringIdListItem ("flac", _("FLAC")));
+        format_list.append (new Model.StringIdListItem ("mp3", _("MP3")));
+        format_list.append (new Model.StringIdListItem ("ogg", _("Ogg Vorbis")));
+        format_list.append (new Model.StringIdListItem ("opus", _("Opus")));
+        format_list.append (new Model.StringIdListItem ("wav", _("WAV")));
 
-        var format_comborow = new Adw.ComboRow () {
+        var format_comborow = new Widget.ComboRow () {
             title = _("Format"),
             model = format_list,
         };
@@ -187,9 +185,10 @@ public class View.WelcomeView : AbstractView {
 
         Application.settings.bind ("delay", delay_spinrow, "value", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("length", length_spinrow, "value", SettingsBindFlags.DEFAULT);
-        Application.settings.bind ("channel", chan_toggles, "active-name", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("source", source_comborow, "active-id", SettingsBindFlags.DEFAULT);
+        Application.settings.bind ("format", format_comborow, "active-id", SettingsBindFlags.DEFAULT);
         Application.settings.bind ("add-metadata", metadata_switchrow, "active", SettingsBindFlags.DEFAULT);
+        Application.settings.bind ("channel", chan_toggles, "active-name", SettingsBindFlags.DEFAULT);
 
         // Make mic_comborow insensitive if selected source is system and sensitive otherwise
         source_comborow.bind_property ("selected", mic_comborow, "sensitive",
@@ -205,7 +204,6 @@ public class View.WelcomeView : AbstractView {
             BindingFlags.DEFAULT | BindingFlags.SYNC_CREATE);
 
 #if 0
-        Application.settings.bind ("format", format_combobox, "active-id", SettingsBindFlags.DEFAULT);
         device_manager.bind_property ("default_source_pos", mic_combobox, "selected", BindingFlags.SYNC_CREATE);
         // TODO: Specify selected microphone not via DeviceManager which shouldn't know anything about UI
         mic_combobox.bind_property ("selected", device_manager, "selected_source_pos", BindingFlags.SYNC_CREATE);
