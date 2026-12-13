@@ -3,20 +3,21 @@
 # This file is distributed under the same license as the com.github.ryonakano.reco package.
 # Quentin PAGÈS <quentinantonin@free.fr>, 2023, 2024, 2025, 2026.
 # Fill read-only add-on <noreply-addon-fill@weblate.org>, 2024.
+# Quentin PAGÈS <quenti@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: com.github.ryonakano.reco\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-06 17:27+0900\n"
-"PO-Revision-Date: 2026-05-01 19:09+0000\n"
-"Last-Translator: Quentin PAGÈS <quentinantonin@free.fr>\n"
+"PO-Revision-Date: 2026-12-14 11:51+0000\n"
+"Last-Translator: Quentin PAGÈS <quenti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Occitan <https://hosted.weblate.org/projects/rosp/reco/oc/>\n"
 "Language: oc\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.17.1\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/reco.desktop.in.in:2
 msgid "@APP_NAME@"
@@ -304,48 +305,36 @@ msgid "Both"
 msgstr "Totes dos"
 
 #: src/View/WelcomeView.vala:36
-#, fuzzy
-#| msgid "Record from:"
 msgid "_Record From"
-msgstr "Enregistrar a partir de :"
+msgstr "_Enregistrar de"
 
 #: src/View/WelcomeView.vala:46
-#, fuzzy
-#| msgid "Microphone"
 msgid "_Microphone"
-msgstr "Microfòn"
+msgstr "_Microfòn"
 
 #: src/View/WelcomeView.vala:54
 msgid "Mo_no"
-msgstr ""
+msgstr "Mo_no"
 
 #: src/View/WelcomeView.vala:59
-#, fuzzy
-#| msgid "Stereo"
 msgid "_Stereo"
-msgstr "Estereo"
+msgstr "_Estereo"
 
 #: src/View/WelcomeView.vala:69
-#, fuzzy
-#| msgid "Channels:"
 msgid "Channels"
-msgstr "Canals :"
+msgstr "Canals"
 
 #: src/View/WelcomeView.vala:74
 msgid "Source"
 msgstr "Font"
 
 #: src/View/WelcomeView.vala:84
-#, fuzzy
-#| msgid "Delay in seconds:"
 msgid "_Delay in Seconds"
-msgstr "Relambi en segondas :"
+msgstr "_Relambi en segondas"
 
 #: src/View/WelcomeView.vala:89
-#, fuzzy
-#| msgid "Length in seconds:"
 msgid "_Length in Seconds"
-msgstr "Durada en segondas :"
+msgstr "_Durada en segondas"
 
 #: src/View/WelcomeView.vala:94
 msgid "Timer"
@@ -376,16 +365,12 @@ msgid "WAV"
 msgstr "WAV"
 
 #: src/View/WelcomeView.vala:111
-#, fuzzy
-#| msgid "Format:"
 msgid "_Format"
-msgstr "Format :"
+msgstr "_Format"
 
 #: src/View/WelcomeView.vala:117
-#, fuzzy
-#| msgid "Add metadata:"
 msgid "Add _Metadata"
-msgstr "Apondre metadonadas :"
+msgstr "Apondre _metadonadas"
 
 #: src/View/WelcomeView.vala:119
 msgid "Add record year and your real name in recording files"
@@ -394,20 +379,16 @@ msgstr ""
 "d’enregistrament"
 
 #: src/View/WelcomeView.vala:123
-#, fuzzy
-#| msgid "Autosave:"
 msgid "_Autosave"
-msgstr "Enregistrement auto :"
+msgstr "_Enregistrement auto"
 
 #: src/View/WelcomeView.vala:130 src/View/WelcomeView.vala:133
 msgid "Select Autosave Destination"
 msgstr "Seleccionar una destinacion d'enreg. auto"
 
 #: src/View/WelcomeView.vala:146
-#, fuzzy
-#| msgid "Destination…"
 msgid "_Destination"
-msgstr "Destinacion…"
+msgstr "_Destinacion"
 
 #: src/View/WelcomeView.vala:153
 msgid "Saving"
