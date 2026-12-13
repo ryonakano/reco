@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: com.github.ryonakano.reco\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-06 17:27+0900\n"
-"PO-Revision-Date: 2026-12-07 12:51+0000\n"
+"PO-Revision-Date: 2026-12-14 11:51+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/rosp/reco/et/>\n"
 "Language: et\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/reco.desktop.in.in:2
 msgid "@APP_NAME@"
@@ -143,7 +143,7 @@ msgstr "Alusta salvestamist või lõpeta salvestamine"
 #. John Doe https://example.com
 #: src/Application.vala:111
 msgid "translator-credits"
-msgstr "Priit Jõerüüt 2024-2026"
+msgstr "Priit Jõerüüt 2026"
 
 #: src/MainWindow.vala:44
 msgid "S_ystem"
@@ -159,7 +159,7 @@ msgstr "_Tume kujundus"
 
 #: src/MainWindow.vala:49
 msgid "_Style"
-msgstr "_Kujundus"
+msgstr "_Stiil"
 
 #: src/MainWindow.vala:50
 msgid "_Keyboard Shortcuts"
