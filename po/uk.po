@@ -6,13 +6,14 @@
 # Artem <artem@molotov.work>, 2022.
 # Fill read-only add-on <noreply-addon-fill@weblate.org>, 2024.
 # Димко <Dymkovych@proton.me>, 2026.
+# Ihor Hordiichuk <ihor_ck@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: com.github.ryonakano.reco\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-06 17:27+0900\n"
-"PO-Revision-Date: 2026-12-15 20:51+0000\n"
-"Last-Translator: Димко <Dymkovych@proton.me>\n"
+"PO-Revision-Date: 2026-12-17 17:51+0000\n"
+"Last-Translator: Ihor Hordiichuk <ihor_ck@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/rosp/reco/uk/>"
 "\n"
 "Language: uk\n"
@@ -147,11 +148,11 @@ msgstr "Почати/зупинити запис"
 #. John Doe https://example.com
 #: src/Application.vala:111
 msgid "translator-credits"
-msgstr "Ihor Hordiichuk"
+msgstr "<igor_ck@outlook.com> Ігор Гордійчук"
 
 #: src/MainWindow.vala:44
 msgid "S_ystem"
-msgstr "С_истемно"
+msgstr "Як у с_истемі"
 
 #: src/MainWindow.vala:45
 msgid "_Light"
