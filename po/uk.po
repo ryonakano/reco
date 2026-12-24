@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: com.github.ryonakano.reco\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-06 17:27+0900\n"
-"PO-Revision-Date: 2026-12-17 17:51+0000\n"
+"PO-Revision-Date: 2026-12-25 13:07+0000\n"
 "Last-Translator: Ihor Hordiichuk <ihor_ck@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/rosp/reco/uk/>"
 "\n"
@@ -308,48 +308,36 @@ msgid "Both"
 msgstr "Обох"
 
 #: src/View/WelcomeView.vala:36
-#, fuzzy
-#| msgid "Record from:"
 msgid "_Record From"
-msgstr "Запис із:"
+msgstr "_Запис із"
 
 #: src/View/WelcomeView.vala:46
-#, fuzzy
-#| msgid "Microphone"
 msgid "_Microphone"
-msgstr "Мікрофона"
+msgstr "_Мікрофона"
 
 #: src/View/WelcomeView.vala:54
 msgid "Mo_no"
 msgstr "Мо_но"
 
 #: src/View/WelcomeView.vala:59
-#, fuzzy
-#| msgid "Stereo"
 msgid "_Stereo"
-msgstr "Стерео"
+msgstr "_Стерео"
 
 #: src/View/WelcomeView.vala:69
-#, fuzzy
-#| msgid "Channels:"
 msgid "Channels"
-msgstr "Канали:"
+msgstr "Канали"
 
 #: src/View/WelcomeView.vala:74
 msgid "Source"
 msgstr "Джерело"
 
 #: src/View/WelcomeView.vala:84
-#, fuzzy
-#| msgid "Delay in seconds:"
 msgid "_Delay in Seconds"
-msgstr "Затримка в секундах:"
+msgstr "Затримка _в секундах"
 
 #: src/View/WelcomeView.vala:89
-#, fuzzy
-#| msgid "Length in seconds:"
 msgid "_Length in Seconds"
-msgstr "Тривалість у секундах:"
+msgstr "_Тривалість у секундах"
 
 #: src/View/WelcomeView.vala:94
 msgid "Timer"
@@ -380,36 +368,28 @@ msgid "WAV"
 msgstr "WAV"
 
 #: src/View/WelcomeView.vala:111
-#, fuzzy
-#| msgid "Format:"
 msgid "_Format"
-msgstr "Формат:"
+msgstr "_Формат"
 
 #: src/View/WelcomeView.vala:117
-#, fuzzy
-#| msgid "Add metadata:"
 msgid "Add _Metadata"
-msgstr "Додати метадані:"
+msgstr "Додати м_етадані"
 
 #: src/View/WelcomeView.vala:119
 msgid "Add record year and your real name in recording files"
 msgstr "Додайте рік запису та своє справжнє ім’я до файлів із записами"
 
 #: src/View/WelcomeView.vala:123
-#, fuzzy
-#| msgid "Autosave:"
 msgid "_Autosave"
-msgstr "Автозбереження:"
+msgstr "_Автозбереження"
 
 #: src/View/WelcomeView.vala:130 src/View/WelcomeView.vala:133
 msgid "Select Autosave Destination"
 msgstr "Вибрати місце для автозбереження"
 
 #: src/View/WelcomeView.vala:146
-#, fuzzy
-#| msgid "Destination…"
 msgid "_Destination"
-msgstr "Місце призначення…"
+msgstr "Місце з_береження"
 
 #: src/View/WelcomeView.vala:153
 msgid "Saving"
