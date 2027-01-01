@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2018-2026 Ryo Nakano <ryonakaknock3@gmail.com>
+ * SPDX-FileCopyrightText: 2018-2027 Ryo Nakano <ryonakaknock3@gmail.com>
  *
  * Special Thanks: Screencast was an amazing reference of GStreamer related code in early development of the app!
  * https://github.com/artemanufrij/screencast/blob/1.0.0/src/MainWindow.vala
